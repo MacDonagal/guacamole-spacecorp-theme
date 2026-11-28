@@ -1,0 +1,22 @@
+{
+    "guacamoleVersion" : "*",
+
+    "name"      : "SpaceCorp Theme",
+    "namespace" : "homelab-theme",
+
+    "css" : [
+        "css/theme.css"
+    ],
+
+    "translations" : [
+        "translations/en.json",
+        "translations/fr.json"
+    ],
+
+    "resources" : {
+        "images/spacecorp-emblem.svg"         : "image/svg+xml",
+        "images/spacecorp-wordmark.svg"       : "image/svg+xml",
+        "images/spacecorp-wordmark-light.svg" : "image/svg+xml",
+        "images/background.svg" : "image/svg+xml"
+    }
+}

@@ -1,0 +1,518 @@
+/*
+ * SpaceCorp Theme pour Apache Guacamole (1.5.x / 1.6.x)
+ * -----------------------------------------------------
+ * Toutes les couleurs sont centralisées dans les variables ci-dessous :
+ * change --hl-accent / --hl-accent-2 pour adapter le thème à ta sauce.
+ *
+ * Les URLs d'images sont relatives à la racine de l'appli :
+ *   app/ext/<namespace>/<chemin de la ressource>
+ */
+
+:root {
+    --hl-bg:          #0b1120;
+    --hl-bg-2:        #111a2e;
+    --hl-surface:     #162036;
+    --hl-border:      rgba(148, 163, 184, 0.18);
+    --hl-text:        #e2e8f0;
+    --hl-text-muted:  #94a3b8;
+    --hl-accent:      #4f8cff;
+    --hl-accent-2:    #a5a3f0;
+    --hl-accent-soft: rgba(79, 140, 255, 0.14);
+    --hl-orange:      #d6973e;
+    --hl-danger:      #ef4444;
+    --hl-radius:      10px;
+    --hl-font:        "Inter", "Segoe UI", Carlito, FreeSans, Helvetica, Arial, sans-serif;
+}
+
+body, input, button, textarea, select {
+    font-family: var(--hl-font);
+}
+
+/* ============================================================
+ * PAGE DE LOGIN
+ * ============================================================ */
+
+div.login-ui {
+    background:
+        radial-gradient(ellipse at 20% 0%,  rgba(79, 140, 255, 0.20), transparent 55%),
+        radial-gradient(ellipse at 90% 100%, rgba(214, 151, 62, 0.12), transparent 50%),
+        url('app/ext/homelab-theme/images/background.svg'),
+        var(--hl-bg);
+    color: var(--hl-text);
+}
+
+.login-ui .login-dialog.notification {
+    max-width: 3.6in;
+    padding: 2em 2em 1.5em;
+    background: rgba(22, 32, 54, 0.78);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--hl-border);
+    border-radius: 16px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    color: var(--hl-text);
+}
+
+.login-ui .login-dialog .logo {
+    width: 5em;
+    height: 5em;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url('app/ext/homelab-theme/images/spacecorp-emblem.svg');
+    filter: drop-shadow(0 6px 18px rgba(79, 140, 255, 0.35));
+}
+
+.login-ui .login-dialog .version {
+    position: relative;
+    padding: 0.5em 0 1em;
+}
+
+/* Nom de l'appli remplacé par le wordmark SpaceCorp (texte gardé pour l'accessibilité) */
+.login-ui .login-dialog .version .app-name {
+    height: 1.6em;
+    margin: 0.25em 0 0;
+    background: url('app/ext/homelab-theme/images/spacecorp-wordmark-light.svg') center / contain no-repeat;
+    color: transparent;
+    font-size: 1em;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* On masque le badge de version (inutile de l'afficher) */
+.login-ui .login-dialog .version .version-number {
+    display: none;
+}
+
+.login-ui .login-dialog th {
+    text-shadow: none;
+}
+
+.login-ui .login-dialog p {
+    color: var(--hl-text-muted);
+}
+
+/* Guacamole affiche le libellé DERRIÈRE le champ (transparent quand vide) :
+ * le fond sombre est donc porté par le conteneur, et le champ redevient
+ * opaque dès qu'il contient du texte pour masquer le libellé. */
+.login-ui .login-fields .labeled-field {
+    background: #0e1628;
+    border-radius: 8px;
+    margin-bottom: 0.75em;
+}
+
+.login-ui .login-dialog .login-fields .labeled-field input {
+    background: #0e1628;
+    color: var(--hl-text);
+    border: 1px solid var(--hl-border);
+    border-radius: 8px;
+    margin-bottom: 0;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.login-ui .login-dialog .login-fields .labeled-field.empty input {
+    background: transparent;
+}
+
+.login-ui .login-dialog .login-fields .labeled-field input:focus {
+    background: #0e1628;
+    outline: none;
+    border-color: var(--hl-accent);
+    box-shadow: 0 0 0 3px var(--hl-accent-soft);
+}
+
+.login-ui .login-fields .labeled-field .field-header {
+    color: var(--hl-text-muted);
+    opacity: 0.9;
+}
+
+/* Champ TOTP (extension guacamole-auth-totp) */
+.login-ui .totp-code-field input,
+.login-ui .login-dialog input[type="text"].totp-code {
+    letter-spacing: 0.35em;
+    text-align: center;
+}
+
+.login-ui .login-dialog .buttons input[type="submit"] {
+    padding: 0.75em;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.login-ui.error p.login-error {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #fecaca;
+    border-radius: 8px;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+/* ============================================================
+ * BOUTONS (global)
+ * ============================================================ */
+
+input[type="submit"], button, a.button {
+    background: linear-gradient(135deg, var(--hl-accent), var(--hl-accent-2));
+    color: #0b1120;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(79, 140, 255, 0.30);
+    transition: filter 0.15s, transform 0.05s;
+}
+
+input[type="submit"]:hover, button:hover, a.button:hover {
+    background: linear-gradient(135deg, var(--hl-accent), var(--hl-accent-2));
+    filter: brightness(1.1);
+}
+
+input[type="submit"]:active, button:active, a.button:active {
+    background: linear-gradient(135deg, var(--hl-accent), var(--hl-accent-2));
+    filter: brightness(0.92);
+    transform: translateY(1px);
+}
+
+input[type="submit"]:disabled, button:disabled, button.danger:disabled {
+    background: #475569;
+    color: #cbd5e1;
+    box-shadow: none;
+    filter: none;
+}
+
+button.danger, a.button.danger {
+    background: var(--hl-danger);
+    color: white;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.25);
+}
+
+button.danger:hover, a.button.danger:hover,
+button.danger:active, a.button.danger:active {
+    background: var(--hl-danger);
+}
+
+/* ============================================================
+ * APPLI (accueil, paramètres) : en-tête sombre, contenu clair
+ * ============================================================ */
+
+body {
+    background: #f1f5f9;
+}
+
+.header {
+    background: var(--hl-bg);
+    color: var(--hl-text);
+    border-bottom: 1px solid var(--hl-border);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.header h2 {
+    color: var(--hl-text);
+}
+
+
+/* Menu utilisateur (en haut à droite) */
+.header .menu-dropdown {
+    border-left: 1px solid var(--hl-border);
+    background: transparent;
+    color: var(--hl-text);
+}
+
+.header .menu-dropdown:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.header .menu-dropdown.open,
+.header .menu-dropdown.open:hover {
+    background: var(--hl-bg-2);
+}
+
+/* Icône utilisateur (noire d'origine) : redessinée en blanc via ::before */
+.header .user-menu .menu-dropdown .menu-title {
+    position: relative;
+    background-image: none;
+}
+
+.header .user-menu .menu-dropdown .menu-title::before {
+    content: "";
+    position: absolute;
+    left: 0.5em;
+    top: 0;
+    bottom: 0;
+    width: 1em;
+    background: url('images/user-icons/guac-user.svg') center / 1em no-repeat;
+    filter: invert(1);
+}
+
+.header .menu-dropdown .menu-indicator {
+    filter: invert(1);
+}
+
+/* Le menu déroulant reste clair : les icônes d'origine (sombres) y restent lisibles */
+.menu-dropdown .menu-contents {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-top: 2px solid var(--hl-accent);
+    border-radius: 0 0 var(--hl-radius) var(--hl-radius);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+    overflow: hidden;
+}
+
+.menu-dropdown .menu-contents li a {
+    color: #0f172a;
+}
+
+.menu-dropdown .menu-contents li a:hover {
+    background-color: var(--hl-accent-soft);
+}
+
+/* Champ « Filtre » dans l'en-tête sombre : on inverse le champ entier
+ * (texte sombre + loupe noire d'origine => clairs à l'écran) */
+.header .filter input,
+.header .filter input.search-string {
+    color: #1e293b;
+    filter: invert(1);
+    border-left: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* Connexions récentes (vignettes) */
+div.recent-connections div.connection {
+    background: white;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: var(--hl-radius);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.recent-connections .connection:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+/* Listes de connexions / utilisateurs */
+.list-item:not(.selected) .caption:hover {
+    background: var(--hl-accent-soft);
+    border-radius: 6px;
+}
+
+.list-item.selected {
+    background: rgba(129, 140, 248, 0.18);
+}
+
+.connection-group a,
+.connection-group a:visited {
+    color: #0f172a;
+}
+
+/* Onglets des paramètres */
+.page-tabs .page-list li a[href]:visited,
+.section-tabs li a {
+    color: #334155;
+}
+
+.page-tabs .page-list li a[href]:hover,
+.section-tabs li a:hover {
+    background-color: var(--hl-accent-soft);
+}
+
+.page-tabs .page-list li a[href].current,
+.page-tabs .page-list li a[href].current:hover,
+.section-tabs li a.current,
+.section-tabs li a.current:hover {
+    color: #0f172a;
+    background: var(--hl-accent-soft);
+    box-shadow: inset 0 -3px 0 var(--hl-accent);
+}
+
+/* Champs de saisie */
+input[type=text], input[type=email], input[type=number],
+input[type=password], textarea {
+    border-radius: 6px;
+}
+
+input[type=text]:focus, input[type=email]:focus, input[type=number]:focus,
+input[type=password]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--hl-accent);
+    box-shadow: 0 0 0 3px var(--hl-accent-soft);
+}
+
+/* Barre de défilement discrète */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.4); border-radius: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ============================================================
+ * MENU DE CONNEXION (Ctrl+Alt+Shift pendant une session)
+ * ============================================================ */
+
+#guac-menu.menu {
+    background: var(--hl-bg-2);
+    color: var(--hl-text);
+    border-right: 1px solid var(--hl-border);
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+#guac-menu .menu-body {
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+#guac-menu .menu-section h3 {
+    color: var(--hl-text);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+/* Petite barre d'accent devant chaque titre de section */
+#guac-menu .menu-section h3::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 0.9em;
+    margin-right: 0.5em;
+    vertical-align: -0.05em;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--hl-accent), var(--hl-accent-2));
+}
+
+#guac-menu p,
+#guac-menu label,
+#guac-menu .caption,
+#guac-menu th,
+#guac-menu td {
+    color: var(--hl-text);
+}
+
+#guac-menu .menu-section p,
+#guac-menu #keyboard-settings .caption,
+#guac-menu #mouse-settings .figure .caption {
+    color: var(--hl-text-muted);
+}
+
+/* Bordure gauche des formulaires (Affichage, etc.) */
+#guac-menu .form .fields,
+#guac-menu .form-group .fields,
+#guac-menu .fields {
+    border-color: rgba(79, 140, 255, 0.35);
+}
+
+/* Champs, listes déroulantes, presse-papiers */
+#guac-menu input[type=text],
+#guac-menu input[type=number],
+#guac-menu input[type=password],
+#guac-menu select,
+#guac-menu textarea,
+#guac-menu .clipboard,
+#guac-menu .clipboard-service-target {
+    background: #0e1628;
+    color: var(--hl-text);
+    border: 1px solid var(--hl-border);
+    border-radius: 6px;
+    color-scheme: dark;
+}
+
+#guac-menu input:focus,
+#guac-menu select:focus,
+#guac-menu textarea:focus,
+#guac-menu .clipboard:focus {
+    outline: none;
+    border-color: var(--hl-accent);
+    box-shadow: 0 0 0 3px var(--hl-accent-soft);
+}
+
+#guac-menu .clipboard-editor .clipboard-contents-hidden-hint .clipboard-contents-hidden-hint-text {
+    background: rgba(79, 140, 255, 0.12);
+    color: var(--hl-accent);
+}
+
+/* Boutons radio / cases à cocher aux couleurs du thème */
+#guac-menu input[type=radio],
+#guac-menu input[type=checkbox] {
+    accent-color: var(--hl-accent);
+}
+
+/* Illustrations (souris, clavier) et icônes noires : inversées pour le fond sombre */
+#guac-menu #mouse-settings .figure img,
+#guac-menu #keyboard-settings .figure img,
+#guac-menu .client-zoom .client-zoom-in img,
+#guac-menu #devices .device {
+    filter: invert(0.9) hue-rotate(180deg);
+}
+
+#guac-menu #mouse-settings .choice .figure,
+#guac-menu #keyboard-settings .figure {
+    opacity: 0.85;
+}
+
+/* Zoom */
+#guac-menu .client-zoom .client-zoom-in {
+    border: 1px solid var(--hl-border);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+#guac-menu .client-zoom .client-zoom-in:hover {
+    border-color: var(--hl-accent);
+    background: var(--hl-accent-soft);
+}
+
+#guac-menu .client-zoom .client-zoom-state,
+#guac-menu .client-zoom .client-zoom-state input {
+    color: var(--hl-text);
+    background: transparent;
+    border-color: var(--hl-border);
+}
+
+/* Périphériques (partage de fichiers) — inversé en bloc, d'où les couleurs « claires » */
+#guac-menu #devices .device {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background-color: rgba(0, 0, 0, 0.04);
+    border-radius: var(--hl-radius);
+    color: #111;
+}
+
+/* Liens de partage */
+#guac-menu #share-links {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--hl-border);
+    border-radius: var(--hl-radius);
+}
+
+#guac-menu #share-links a[href] {
+    color: var(--hl-accent);
+}
+
+/* Menu « changer de connexion » dans l'en-tête du panneau */
+.connection-select-menu .menu-dropdown .menu-contents {
+    background: var(--hl-bg-2);
+    color: var(--hl-text);
+}
+
+.connection-select-menu .menu-dropdown .menu-contents .caption,
+.connection-select-menu .menu-dropdown .menu-contents a {
+    color: var(--hl-text);
+}
+
+.connection-select-menu .menu-dropdown .menu-contents .icon {
+    filter: invert(1);
+}
+
+/* Navigateur de fichiers (transferts) */
+#filesystem-menu.menu {
+    background: var(--hl-bg-2);
+    color: var(--hl-text);
+}
+
+#filesystem-menu .file-browser .caption,
+#filesystem-menu .header.breadcrumbs .breadcrumb {
+    color: var(--hl-text);
+}
+
+#filesystem-menu .file-browser .icon,
+#filesystem-menu .header.breadcrumbs .breadcrumb.root {
+    filter: invert(1);
+}
+
+#filesystem-menu .file-browser .list-item.focused .caption {
+    background: var(--hl-accent-soft);
+}
