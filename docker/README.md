@@ -53,13 +53,37 @@ docker compose logs -f guacamole
 
 ⚠️ Docker contourne `ufw` pour les ports publiés. Une règle `ufw deny 8080` ne suffit donc pas : lie le port à une IP précise ou filtre dans la chaîne iptables `DOCKER-USER`.
 
-## Mise à jour du thème
+## Mise à jour
+
+Le script `update.sh` fait tout : `git pull`, copie du jar, redémarrage de Guacamole **seulement si le thème a changé**, puis vérification que l'instance répond.
 
 ```bash
-cp ../spacecorp-theme.jar guac-home/extensions/ && docker compose up -d --force-recreate guacamole
+./update.sh
 ```
 
-Puis Ctrl+F5 dans le navigateur.
+Options :
+
+| Option | Effet |
+|---|---|
+| *(aucune)* | Met à jour le thème depuis GitHub |
+| `--images` | Sauvegarde la base (`backups/`, 10 dernières gardées) puis met à jour les images Docker |
+| `--no-pull` | Réinstalle le jar local sans `git pull` |
+
+Après une mise à jour : **Ctrl+F5** dans le navigateur.
+
+> Les versions de Guacamole sont figées (`1.6.0`) dans `docker-compose.yml` : `--images` n'applique que les correctifs des mêmes versions.
+> Pour passer à une nouvelle version de Guacamole, change le tag **et** applique les scripts SQL d'upgrade fournis par Apache (voir la doc officielle).
+
+### Restaurer une sauvegarde
+
+Les sauvegardes contiennent les ordres `DROP ... IF EXISTS` : elles **remplacent** le contenu actuel de la base.
+
+```bash
+gunzip -c backups/guacamole-AAAAMMJJ-HHMMSS.sql.gz | docker compose exec -T postgres psql -U guacamole_user -d guacamole_db
+```
+```bash
+docker compose restart guacamole
+```
 
 ## Non testé
 

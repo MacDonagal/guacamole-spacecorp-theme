@@ -3,3 +3,4 @@ initdb/
 drive/
 record/
 guac-home/extensions/*.jar
+backups/

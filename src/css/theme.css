@@ -562,6 +562,70 @@ input[type=checkbox], input[type=radio] {
 html { scrollbar-color: rgba(100, 116, 139, 0.5) transparent; }
 
 /* ============================================================
+ * BOÎTE DE STATUT DE SESSION (déconnecté, reconnexion, erreur)
+ * ============================================================ */
+
+.client-status-modal {
+    background: rgba(5, 8, 16, 0.55);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+.client-status-modal .notification {
+    background: rgba(17, 26, 46, 0.94);
+    color: var(--hl-text);
+    border: none;
+    border-top: 1px solid var(--hl-border);
+    border-bottom: 1px solid var(--hl-border);
+    border-radius: 0;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    padding: 1.5em 1em;
+}
+
+.client-status-modal .notification.error {
+    background: rgba(58, 16, 26, 0.94);
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+.client-status-modal .notification .button,
+.client-status-modal .notification button,
+.client-status-modal .notification a.button {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--hl-text);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 8px;
+    box-shadow: none;
+    text-shadow: none;
+    font-weight: 600;
+    filter: none;
+    transform: none;
+}
+
+.client-status-modal .notification .button:hover,
+.client-status-modal .notification button:hover,
+.client-status-modal .notification a.button:hover {
+    background: var(--hl-accent-soft);
+    border-color: var(--hl-accent);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.client-status-modal .notification .button:active,
+.client-status-modal .notification button:active {
+    background: rgba(79, 140, 255, 0.3);
+}
+
+.client-status-modal .notification .parameters input[type=email],
+.client-status-modal .notification .parameters input[type=number],
+.client-status-modal .notification .parameters input[type=password],
+.client-status-modal .notification .parameters input[type=text],
+.client-status-modal .notification .parameters textarea {
+    background: #0e1628;
+    color: var(--hl-text);
+    border: 1px solid var(--hl-border);
+}
+
+/* ============================================================
  * MENU DE CONNEXION (Ctrl+Alt+Shift pendant une session)
  * ============================================================ */
 
