@@ -1,0 +1,61 @@
+# Apache Guacamole 1.6.0 + guacd + PostgreSQL + thème SpaceCorp + 2FA TOTP
+# Voir docker/README.md pour la mise en route.
+
+services:
+  guacd:
+    image: guacamole/guacd:1.6.0
+    container_name: guacd
+    restart: unless-stopped
+    volumes:
+      - ./drive:/drive          # partage de fichiers RDP (optionnel)
+      - ./record:/record        # enregistrements de sessions (optionnel)
+    networks: [guac]
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: guac-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: guacamole_db
+      POSTGRES_USER: guacamole_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD manquant dans .env}
+    volumes:
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+      - guac-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U guacamole_user -d guacamole_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [guac]
+
+  guacamole:
+    image: guacamole/guacamole:1.6.0
+    container_name: guacamole
+    restart: unless-stopped
+    depends_on:
+      guacd:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    environment:
+      GUACD_HOSTNAME: guacd
+      POSTGRESQL_HOSTNAME: postgres
+      POSTGRESQL_DATABASE: guacamole_db
+      POSTGRESQL_USERNAME: guacamole_user
+      POSTGRESQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD manquant dans .env}
+      TOTP_ENABLED: "true"            # 2FA obligatoire à la 1re connexion
+      WEBAPP_CONTEXT: ROOT            # http://ip:8080/ au lieu de /guacamole
+      GUACAMOLE_HOME: /guac-home      # modèle copié au démarrage (thème)
+    volumes:
+      - ./guac-home:/guac-home:ro
+    ports:
+      # Connecteur Twingate sur la même machine : remplace par "127.0.0.1:8080:8080"
+      - "8080:8080"
+    networks: [guac]
+
+volumes:
+  guac-db:
+
+networks:
+  guac:

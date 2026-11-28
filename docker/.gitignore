@@ -1,0 +1,5 @@
+.env
+initdb/
+drive/
+record/
+guac-home/extensions/*.jar

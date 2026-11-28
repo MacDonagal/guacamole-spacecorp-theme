@@ -25,34 +25,9 @@ src/
 cd src && rm -f ../spacecorp-theme.jar && zip -r ../spacecorp-theme.jar guac-manifest.json css images translations
 ```
 
-## Déploiement (Docker, image officielle guacamole/guacamole)
+## Déploiement (Docker)
 
-```yaml
-services:
-  guacd:
-    image: guacamole/guacd:1.6.0
-    restart: unless-stopped
-
-  guacamole:
-    image: guacamole/guacamole:1.6.0
-    restart: unless-stopped
-    depends_on: [guacd]
-    environment:
-      GUACD_HOSTNAME: guacd
-      GUACAMOLE_HOME: /guac-home     # sert de "modèle" copié au démarrage
-      TOTP_ENABLED: "true"           # 2FA conseillé
-      # + ta config DB (POSTGRESQL_* ou MYSQL_*)
-    volumes:
-      - ./guac-home:/guac-home:ro
-    ports:
-      - "8080:8080"
-```
-
-Place le jar dans `./guac-home/extensions/spacecorp-theme.jar`, puis :
-
-```bash
-docker compose up -d --force-recreate guacamole
-```
+Un compose complet (Guacamole 1.6.0 + guacd + PostgreSQL + 2FA TOTP + ce thème) est fourni dans [`docker/`](docker/) : voir [`docker/README.md`](docker/README.md).
 
 Install classique (Tomcat) : copie le jar dans `/etc/guacamole/extensions/` puis redémarre Tomcat.
 
