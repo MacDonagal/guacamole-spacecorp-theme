@@ -11,6 +11,8 @@ src/
 ├── css/theme.css          <- le thème (couleurs dans :root)
 ├── images/spacecorp-*.svg <- emblème + wordmark (clair/foncé)
 ├── images/background.svg  <- motif de fond
+├── images/favicon-*.png   <- favicon SpaceCorp (32/64/144/180 px)
+├── js/favicon.js          <- remplace l'icône d'onglet de Guacamole
 └── translations/{en,fr}.json  <- nom de l'appli (APP.NAME)
 ```
 
@@ -35,10 +37,19 @@ Vide le cache navigateur (Ctrl+F5) après chaque mise à jour du thème.
 
 ## Captures
 
-Prises sur Guacamole 1.6.0 avec le thème chargé :
+Prises sur Guacamole 1.6.0 (authentification PostgreSQL) avec le thème chargé :
 
 | Login | Accueil | Menu de connexion |
 |---|---|---|
 | ![Login](screenshots/01-login.png) | ![Accueil](screenshots/03-accueil.png) | ![Menu](screenshots/07-menu-connexion.png) |
 
+| Utilisateurs | Connexions | Modifier une connexion |
+|---|---|---|
+| ![Utilisateurs](screenshots/09-admin-utilisateurs.png) | ![Connexions](screenshots/10-admin-connexions.png) | ![Modifier](screenshots/12-modifier-connexion.png) |
+
 Les autres captures sont dans [`screenshots/`](screenshots/).
+
+## Favicon
+
+L'icône d'onglet est remplacée par l'emblème SpaceCorp via `js/favicon.js`, qui décore le service `iconService` de Guacamole.
+Pendant une session, Guacamole affiche toujours la miniature de l'écran distant ; l'emblème revient en quittant la connexion.

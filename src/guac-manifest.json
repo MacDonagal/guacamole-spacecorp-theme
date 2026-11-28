@@ -1,22 +1,25 @@
 {
-    "guacamoleVersion" : "*",
-
-    "name"      : "SpaceCorp Theme",
-    "namespace" : "homelab-theme",
-
-    "css" : [
+    "guacamoleVersion": "*",
+    "name": "SpaceCorp Theme",
+    "namespace": "homelab-theme",
+    "css": [
         "css/theme.css"
     ],
-
-    "translations" : [
+    "translations": [
         "translations/en.json",
         "translations/fr.json"
     ],
-
-    "resources" : {
-        "images/spacecorp-emblem.svg"         : "image/svg+xml",
-        "images/spacecorp-wordmark.svg"       : "image/svg+xml",
-        "images/spacecorp-wordmark-light.svg" : "image/svg+xml",
-        "images/background.svg" : "image/svg+xml"
-    }
+    "resources": {
+        "images/spacecorp-emblem.svg": "image/svg+xml",
+        "images/spacecorp-wordmark.svg": "image/svg+xml",
+        "images/spacecorp-wordmark-light.svg": "image/svg+xml",
+        "images/background.svg": "image/svg+xml",
+        "images/favicon-32.png": "image/png",
+        "images/favicon-64.png": "image/png",
+        "images/favicon-144.png": "image/png",
+        "images/favicon-180.png": "image/png"
+    },
+    "js": [
+        "js/favicon.js"
+    ]
 }

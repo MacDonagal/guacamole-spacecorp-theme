@@ -192,26 +192,45 @@ button.danger:active, a.button.danger:active {
 }
 
 /* ============================================================
- * APPLI (accueil, paramètres) : en-tête sombre, contenu clair
+ * APPLI (accueil, paramètres, administration) : tout en sombre
  * ============================================================ */
 
 body {
-    background: #f1f5f9;
-}
-
-.header {
     background: var(--hl-bg);
     color: var(--hl-text);
+}
+
+a[href] {
+    color: var(--hl-accent);
+}
+
+/* Les liens stylés en bouton gardent un texte foncé sur le dégradé */
+a.button, a.button:visited, a.button:hover, a.button[href] {
+    color: #0b1120;
+}
+
+/* Contrôles natifs (cases, listes, calendriers) en version sombre */
+:root {
+    color-scheme: dark;
+}
+
+h1, h2, h3, label, th, td, p {
+    color: inherit;
+}
+
+/* ---------- En-têtes de section ---------- */
+.header {
+    background: #070c18;
+    color: var(--hl-text);
     border-bottom: 1px solid var(--hl-border);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
 .header h2 {
     color: var(--hl-text);
 }
 
-
-/* Menu utilisateur (en haut à droite) */
+/* ---------- Menu utilisateur (en haut à droite) ---------- */
 .header .menu-dropdown {
     border-left: 1px solid var(--hl-border);
     background: transparent;
@@ -248,49 +267,98 @@ body {
     filter: invert(1);
 }
 
-/* Le menu déroulant reste clair : les icônes d'origine (sombres) y restent lisibles */
 .menu-dropdown .menu-contents {
-    background: #ffffff;
-    border: 1px solid rgba(15, 23, 42, 0.1);
+    background: var(--hl-bg-2);
+    color: var(--hl-text);
+    border: 1px solid var(--hl-border);
     border-top: 2px solid var(--hl-accent);
     border-radius: 0 0 var(--hl-radius) var(--hl-radius);
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     overflow: hidden;
 }
 
-.menu-dropdown .menu-contents li a {
-    color: #0f172a;
+.menu-dropdown .menu-contents li a,
+.menu-dropdown .menu-contents li a:visited {
+    color: var(--hl-text);
 }
 
 .menu-dropdown .menu-contents li a:hover {
     background-color: var(--hl-accent-soft);
 }
 
-/* Champ « Filtre » dans l'en-tête sombre : on inverse le champ entier
- * (texte sombre + loupe noire d'origine => clairs à l'écran) */
-.header .filter input,
-.header .filter input.search-string {
-    color: #1e293b;
-    filter: invert(1);
-    border-left: 1px solid rgba(0, 0, 0, 0.2);
+.user-menu .menu-dropdown .menu-contents .profile {
+    border-bottom-color: var(--hl-border);
 }
 
-/* Connexions récentes (vignettes) */
+/* Icônes du menu : versions blanches fournies par Guacamole */
+.user-menu .menu-dropdown .menu-contents li a[href="#/"] {
+    background-image: url('images/action-icons/guac-home.svg');
+}
+
+.user-menu .menu-dropdown .menu-contents li a[href="#/settings/users"],
+.user-menu .menu-dropdown .menu-contents li a[href="#/settings/connections"],
+.user-menu .menu-dropdown .menu-contents li a[href="#/settings/sessions"],
+.user-menu .menu-dropdown .menu-contents li a[href="#/settings/preferences"] {
+    background-image: url('images/action-icons/guac-config.svg');
+}
+
+.user-menu .menu-dropdown .menu-contents li a.logout {
+    background-image: url('images/action-icons/guac-logout.svg');
+}
+
+/* ---------- Champ « Filtre » ---------- */
+.filter input[type=text],
+.filter input[type=search],
+.filter input.search-string {
+    color: #1e293b;
+    background-color: transparent;
+    filter: invert(1);
+    border-color: rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Connexions récentes (vignettes) ---------- */
 div.recent-connections div.connection {
-    background: white;
-    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: var(--hl-surface);
+    border: 1px solid var(--hl-border);
     border-radius: var(--hl-radius);
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
 }
 
 .recent-connections .connection:hover {
-    background: white;
+    background: var(--hl-surface);
+    border-color: var(--hl-accent);
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
 }
 
-/* Listes de connexions / utilisateurs */
+.recent-connections .connection .thumbnail > * {
+    border-color: var(--hl-border);
+    box-shadow: none;
+}
+
+.recent-connections .connection .remove-recent::after {
+    filter: invert(1);
+}
+
+.placeholder {
+    color: var(--hl-text-muted);
+    text-shadow: none;
+}
+
+/* ---------- Listes (connexions, groupes, utilisateurs) ---------- */
+.list-item .name,
+.connection-group a,
+.connection-group a:hover,
+.connection-group a:visited,
+.settings.connections .connection-list .new-sharing-profile a:visited {
+    color: var(--hl-text);
+}
+
+.list-item .usage {
+    color: var(--hl-text-muted);
+}
+
 .list-item:not(.selected) .caption:hover {
     background: var(--hl-accent-soft);
     border-radius: 6px;
@@ -300,48 +368,198 @@ div.recent-connections div.connection {
     background: rgba(129, 140, 248, 0.18);
 }
 
-.connection-group a,
-.connection-group a:visited {
-    color: #0f172a;
+/* Icônes noires d'origine (protocoles, dossiers, utilisateurs...) */
+.icon,
+.pager .icon,
+table.sorted th.sort-primary:after,
+.page-tabs .page-list li a[href]:before,
+.file-upload-container .import-config .help::after {
+    filter: invert(0.92) hue-rotate(180deg);
 }
 
-/* Onglets des paramètres */
+.expandable.expanded > .children > .list-item:before,
+.expandable.expanded > .children > .list-item:after {
+    border-color: rgba(148, 163, 184, 0.35);
+}
+
+/* ---------- Onglets (paramètres, édition) ---------- */
+.page-tabs .page-list ul,
+.section-tabs ul {
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid var(--hl-border);
+}
+
+.page-tabs .page-list li a[href],
 .page-tabs .page-list li a[href]:visited,
 .section-tabs li a {
-    color: #334155;
+    color: var(--hl-text-muted);
 }
 
 .page-tabs .page-list li a[href]:hover,
 .section-tabs li a:hover {
     background-color: var(--hl-accent-soft);
+    color: var(--hl-text);
 }
 
 .page-tabs .page-list li a[href].current,
 .page-tabs .page-list li a[href].current:hover,
 .section-tabs li a.current,
 .section-tabs li a.current:hover {
-    color: #0f172a;
+    color: var(--hl-text);
     background: var(--hl-accent-soft);
     box-shadow: inset 0 -3px 0 var(--hl-accent);
 }
 
-/* Champs de saisie */
+/* ---------- Tableaux (utilisateurs, historique, sessions) ---------- */
+table.sorted th {
+    background: var(--hl-surface);
+    color: var(--hl-text);
+}
+
+table.sorted td,
+table.sorted th {
+    border-color: var(--hl-border);
+}
+
+table.sorted tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.settings table.session-list tr.session:hover,
+table.sorted tr:hover td {
+    background: var(--hl-accent-soft);
+}
+
+.settings.users table.user-list tr.user.disabled td.username a[href],
+.settings.user-groups table.user-group-list tr.user-group.disabled td.user-group-name a[href] {
+    color: var(--hl-text-muted);
+}
+
+.settings.connectionHistory a.history-session-recording {
+    color: var(--hl-accent);
+}
+
+.pager .set-page.current {
+    background: var(--hl-accent-soft);
+    border-color: var(--hl-accent);
+}
+
+/* ---------- Formulaires (édition utilisateur / connexion, préférences) ---------- */
 input[type=text], input[type=email], input[type=number],
-input[type=password], textarea {
+input[type=password], input[type=search], textarea, select, div.location {
+    background: #0e1628;
+    color: var(--hl-text);
+    border: 1px solid var(--hl-border);
     border-radius: 6px;
+    color-scheme: dark;
 }
 
 input[type=text]:focus, input[type=email]:focus, input[type=number]:focus,
-input[type=password]:focus, textarea:focus {
+input[type=password]:focus, textarea:focus, select:focus {
     outline: none;
     border-color: var(--hl-accent);
     box-shadow: 0 0 0 3px var(--hl-accent-soft);
+}
+
+input[type=checkbox], input[type=radio] {
+    accent-color: var(--hl-accent);
+}
+
+.preferences .form .fields,
+.connection-parameters .form .fields,
+.form .fields {
+    border-left-color: rgba(79, 140, 255, 0.35);
+}
+
+.attributes .form h3,
+.connection-parameters .form h3 {
+    background: var(--hl-surface);
+    color: var(--hl-text);
+    border-color: var(--hl-border);
+    box-shadow: none;
+}
+
+.form-field .password-field .icon.toggle-password {
+    filter: invert(0.9);
+}
+
+.location-chooser .dropdown {
+    background: var(--hl-bg-2);
+    color: var(--hl-text);
+    border-color: var(--hl-border);
+}
+
+.related-objects .abbreviated-related-objects ul li {
+    background: var(--hl-surface);
+    border-color: var(--hl-border);
+    color: var(--hl-text);
+}
+
+.related-objects .all-related-objects {
+    border-top-color: var(--hl-border);
+}
+
+.manage-user .notice.read-only,
+.manage-user-group .notice.read-only {
+    background: rgba(214, 151, 62, 0.15);
+    border-color: rgba(214, 151, 62, 0.5);
+    color: #f5d3a1;
+}
+
+/* ---------- Import de connexions ---------- */
+.file-upload-container {
+    border-color: var(--hl-border);
+    border-radius: var(--hl-radius);
+}
+
+.file-upload-container .drop-target {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed var(--hl-border);
+    border-radius: var(--hl-radius);
+}
+
+.file-upload-container .drop-target.file-present {
+    background: var(--hl-accent-soft);
+}
+
+.import.help pre {
+    background-color: var(--hl-surface);
+}
+
+/* ---------- Notifications / boîtes de dialogue ---------- */
+.notification {
+    background: var(--hl-bg-2);
+    color: var(--hl-text);
+    border: 1px solid var(--hl-border);
+    border-radius: var(--hl-radius);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.notification.error {
+    background: #2a1420;
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+.notification .title-bar {
+    background: var(--hl-surface);
+    border-bottom-color: var(--hl-border);
+    box-shadow: none;
+}
+
+.notification .progress {
+    background-color: var(--hl-surface);
+    border-color: var(--hl-border);
+}
+
+.notification .progress .bar {
+    background: linear-gradient(90deg, var(--hl-accent), var(--hl-accent-2));
 }
 
 /* Barre de défilement discrète */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.4); border-radius: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
+html { scrollbar-color: rgba(100, 116, 139, 0.5) transparent; }
 
 /* ============================================================
  * MENU DE CONNEXION (Ctrl+Alt+Shift pendant une session)
